@@ -16827,7 +16827,7 @@
     }
 
     function enterGame(lvlIdx) {
-      if (!isDailyRun && !isRivalRace && !isStreakMode && !isGauntletMode && lvlIdx + 1 > (save.unlockedLevel || 1)) {
+      if (!isDailyRun && !isRivalRace && !isStreakMode && !isGauntlet && lvlIdx + 1 > (save.unlockedLevel || 1)) {
         lvlIdx = Math.max(0, (save.unlockedLevel || 1) - 1);
       }
       gameScreen = 'play';
