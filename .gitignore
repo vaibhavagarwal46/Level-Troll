@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+
+# Local environment & logs
+.env
+.env.local
+*.log
+
+# Node & Netlify CLI artifacts
+node_modules/
+.netlify/
