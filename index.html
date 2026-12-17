@@ -15817,8 +15817,8 @@
             <button id="lvlCloseX" type="button" class="text-slate-400 hover:text-white font-bold text-lg">✕</button>
           </div>
           <div class="flex items-center justify-between bg-[#121521] border border-white/10 rounded-xl px-3 py-2 text-xs">
-            <span class="text-slate-300 font-semibold">Recording Reels? Jump to any level:</span>
-            <button id="unlockAllBtn" type="button" class="arcade-btn px-2.5 py-1 rounded-lg bg-amber-400 text-black font-black text-[11px]">UNLOCK ALL</button>
+            <span class="text-slate-300 font-semibold">🔒 Beat each level to unlock the next</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 font-black text-[11px]">${save.unlockedLevel} / ${LEVELS.length} UNLOCKED</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
             ${LEVELS.map((l, idx) => {
@@ -15842,18 +15842,13 @@
       `, true);
 
       document.getElementById('lvlCloseX').addEventListener('click', closeModal);
-      const unlockBtn = document.getElementById('unlockAllBtn');
-      if (unlockBtn) {
-        unlockBtn.addEventListener('click', () => {
-          save.unlockedLevel = LEVELS.length;
-          writeSave();
-          showToast('🔓 All 50 levels unlocked for Creator / Practice mode!', 'success');
-          openLevelSelectModal();
-        });
-      }
       document.querySelectorAll('[data-go-lvl]').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.getAttribute('data-go-lvl'));
+          if (idx + 1 > save.unlockedLevel) {
+            showToast(`🔒 Beat Level ${save.unlockedLevel} first to unlock Level ${idx + 1}!`, 'info');
+            return;
+          }
           closeModal();
           if (!save.profile) {
             save.profile = { name: 'Player', skin: 'cube', mode: 'standard' };
@@ -16832,6 +16827,9 @@
     }
 
     function enterGame(lvlIdx) {
+      if (!isDailyRun && !isRivalRace && !isStreakMode && !isGauntletMode && lvlIdx + 1 > (save.unlockedLevel || 1)) {
+        lvlIdx = Math.max(0, (save.unlockedLevel || 1) - 1);
+      }
       gameScreen = 'play';
       clearToasts();
       document.getElementById('titleOverlay').classList.add('hidden');
